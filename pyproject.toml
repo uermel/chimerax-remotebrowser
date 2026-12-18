@@ -1,12 +1,12 @@
 [build-system]
-requires = ["setuptools>=45", "setuptools_scm[toml]>=6.2"]
+requires = ["setuptools>=45"]
 
 [project]
 name = "ChimeraX-RemoteBrowser"
-version = "0.6.0"
+version = "0.6.1"
 dynamic = ["classifiers", "requires-python"]
 dependencies = [
-    "ChimeraX-Core~=1.7.1",
+    "ChimeraX-Core>=1.7",
     "ChimeraX-ArtiaX",
     "ChimeraX-OME-Zarr",
     "sshfs",
