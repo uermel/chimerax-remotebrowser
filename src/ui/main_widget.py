@@ -1,4 +1,3 @@
-import functools
 from typing import Dict, Optional, List
 from qt_async_threads import QtAsyncRunner
 import os
@@ -111,9 +110,7 @@ class MainWidget(QWidget):
         self._connect_button.clicked.connect(self._attempt_connection)
         self._disconnect_button.clicked.connect(self._disconnect)
 
-        self._tree_view.expanded.connect(
-            functools.partial(self._tree_view.resizeColumnToContents, 0)
-        )
+        self._tree_view.expanded.connect(lambda *_: self._tree_view.resizeColumnToContents(0))
         self._tree_view.doubleClicked.connect(self.runner.to_sync(self._cache_file))
 
         self._type_combo.currentIndexChanged.connect(self._switch_fs)
